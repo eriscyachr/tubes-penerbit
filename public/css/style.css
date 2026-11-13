@@ -90,3 +90,17 @@ footer {
   text-align: center;
   padding: 10px;
 }
+
+nav .user {
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+nav .logout {
+  display: inline;
+}
+
+nav .logout button {
+  margin: 0;
+  padding: 3px 12px;
+}

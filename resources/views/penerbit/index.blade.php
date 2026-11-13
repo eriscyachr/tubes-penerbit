@@ -20,13 +20,20 @@
       <td>{{ $p->wilayah }}</td>
       <td class="aksi">
         <a href="{{ route('penerbit.show', $p) }}">Detail</a>
-        <a href="{{ route('penerbit.edit', $p) }}">Edit</a>
-        <form action="{{ route('penerbit.destroy', $p) }}" method="POST"
-              onsubmit="return confirm('Yakin hapus data ini?')">
-          @csrf
-          @method('DELETE')
-          <button type="submit" class="hapus">Hapus</button>
-        </form>
+
+        @can('update', $p)
+          <a href="{{ route('penerbit.edit', $p) }}">Edit</a>
+        @endcan
+
+        {{-- Tombol Hapus disembunyikan untuk role selain admin --}}
+        @can('delete', $p)
+          <form action="{{ route('penerbit.destroy', $p) }}" method="POST"
+                onsubmit="return confirm('Yakin hapus data ini?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="hapus">Hapus</button>
+          </form>
+        @endcan
       </td>
     </tr>
     @empty

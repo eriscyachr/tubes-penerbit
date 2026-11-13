@@ -12,7 +12,19 @@
     <h1>Modul Penerbit &amp; Supplier</h1>
     <nav>
       <a href="{{ route('penerbit.index') }}">Daftar Penerbit</a>
-      <a href="{{ route('penerbit.create') }}">Tambah Penerbit</a>
+
+      {{-- Tombol Tambah hanya muncul untuk role yang boleh membuat data --}}
+      @can('create', App\Models\Penerbit::class)
+        <a href="{{ route('penerbit.create') }}">Tambah Penerbit</a>
+      @endcan
+
+      @auth
+        <span class="user">{{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})</span>
+        <form action="{{ route('logout') }}" method="POST" class="logout">
+          @csrf
+          <button type="submit">Logout</button>
+        </form>
+      @endauth
     </nav>
   </header>
 
