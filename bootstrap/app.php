@@ -7,11 +7,12 @@ use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php', // baris baru: mengaktifkan jalur API
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Pendaftaran alias middleware: dipakai di routes/web.php sebagai 'role:admin' dst.
+        // Pendaftaran alias middleware (dari tugas Pekan 9)
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);

@@ -29,3 +29,8 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin')
         ->name('penerbit.destroy');
 });
+
+// Endpoint API untuk praktikum deployment (tanpa login)
+Route::get('/api/penerbit', function () {
+    return \App\Models\Penerbit::all();
+});
